@@ -1,73 +1,129 @@
-# React + TypeScript + Vite
+# 📄 Document Upload Manager - Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A modern, secure document upload system built with React, TypeScript, and Vite. Features complete authentication with JWT tokens, drag-and-drop file upload, concurrent upload management, and comprehensive error handling.
 
-Currently, two official plugins are available:
+## ✨ Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Authentication
+- 🔐 Secure login with form validation
+- 🎫 JWT token management (access + refresh tokens)
+- 🔄 Automatic token refresh before expiration
+- 🚪 Auto-logout on token expiration
+- 🛡️ Protected routes with authentication guards
+- 📡 Axios interceptors for automatic token attachment
 
-## React Compiler
+### File Upload
+- 📤 Multi-file upload with drag-and-drop
+- 📊 Individual progress bars for each file
+- ✅ File validation (type, size, name)
+- 🚀 Concurrent uploads (max 3 simultaneous)
+- 🎛️ Upload controls:
+  - Cancel individual uploads
+  - Cancel all uploads
+  - Retry failed uploads
+  - Remove completed files
+- 📈 Real-time status updates
+- 💬 Comprehensive error messages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🚀 Quick Start
 
-## Expanding the ESLint configuration
+### Prerequisites
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Node.js** v18 or higher ([Download](https://nodejs.org/))
+- **npm** or **yarn** package manager
+- **Backend API** running on port 3000 (see backend README)
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### Installation
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Navigate to the project directory:**
+```bash
+   cd document-upload-manager
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Install dependencies:**
+```bash
+   npm install
+```
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+3. **Set up environment variables:**
+```bash
+   # Copy the example environment file
+   cp .env.example .env
+   
+   # Edit .env with your configuration (optional)
+   # Default values work with the included backend
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+4. **Start the development server:**
+```bash
+   npm run dev
+```
+
+5. **Open your browser:**
+```
+   http://localhost:5173
+```
+
+### Default Login Credentials
+```
+Email: demo@example.com
+Password: demo123
+```
+
+## 📋 Features in Detail
+
+### Authentication Flow
+```
+User Login
+  ↓
+Validate Form (Zod)
+  ↓
+API Call (POST /api/auth/login)
+  ↓
+Store Tokens (Memory)
+  ↓
+Set Expiration Timer
+  ↓
+Redirect to Upload Page
+```
+
+**Token Refresh:**
+```
+Token Expiring (1 min before)
+  ↓
+Call Refresh API
+  ↓
+Update Access Token
+  ↓
+Continue Operations
+```
+
+**Auto-Logout:**
+```
+Token Expired / Refresh Failed
+  ↓
+Clear Tokens
+  ↓
+Dispatch Logout Event
+  ↓
+Redirect to Login
+```
+
+### Upload Flow
+```
+Files Selected (Drag/Drop or Browse)
+  ↓
+Validate Files (Type, Size, Name)
+  ↓
+Add to Queue (Store)
+  ↓
+Start Upload (Max 3 Concurrent)
+  ↓
+Track Progress
+  ↓
+Handle Response (Success/Failure)
+  ↓
+Update Status
+  ↓
+Process Next in Queue
 ```
