@@ -1,0 +1,49 @@
+.file-uploader {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.uploader-header {
+  margin-bottom: 24px;
+}
+
+.uploader-header h2 {
+  font-size: 28px;
+  font-weight: 700;
+  color: #1a202c;
+  margin: 0 0 8px 0;
+}
+
+.upload-status {
+  font-size: 14px;
+  color: #667eea;
+  font-weight: 600;
+  margin: 0;
+}
+
+.queue-full-notice {
+  margin-top: 16px;
+  padding: 16px;
+  background-color: #fffaf0;
+  border: 1px solid #fbd38d;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.queue-full-notice p {
+  margin: 0;
+  color: #744210;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .file-uploader {
+    padding: 16px;
+  }
+
+  .uploader-header h2 {
+    font-size: 24px;
+  }
+}
